@@ -1,0 +1,26 @@
+Bangun backend lengkap untuk Portal Perpustakaan Kampus dengan membaca docs/PRD.md dan AGENTS.md sebagai acuan:
+
+1. Konfigurasi Database:
+   - Hubungkan .env ke database MySQL lokal `perpustakaan_kampus` (host 127.0.0.1, port 3306, username root, password kosong).
+
+2. Migration, Model, dan Seeder:
+   - users: tambahkan kolom `role` (enum: admin, editor).
+   - books: judul, penulis, penerbit, tahun_terbit, isbn, kategori, stok, cover, deskripsi.
+   - book_requests (modul khusus usulan buku mahasiswa): nama_pengusul, nim, judul_buku, penulis, penerbit, alasan, status (pending/approved/rejected).
+   - news: judul, slug, isi, gambar, tanggal_terbit, status (draft/published).
+   - facilities: nama, deskripsi, gambar, jam_operasional.
+   - Buat seeder 1 akun admin (`admin@perpus.ac.id`) dan 1 editor (`editor@perpus.ac.id`) dengan password `password`, serta dummy data untuk buku, usulan buku, berita, dan fasilitas.
+
+3. Autentikasi & Otorisasi (Role):
+   - Fitur login dan logout untuk panel admin (`/admin`).
+   - Middleware role agar hanya user dengan role `admin` atau `editor` yang bisa mengakses dashboard admin (dengan batasan hak akses sesuai PRD, misalnya hanya `admin` yang bisa menghapus data tertentu atau mengelola user).
+
+4. CRUD Admin & Integrasi Halaman Publik:
+   - Dashboard admin dengan ringkasan statistik jumlah buku, berita, fasilitas, dan usulan buku pending.
+   - CRUD lengkap untuk Katalog Buku (termasuk upload cover), Berita, dan Fasilitas.
+   - Modul khusus manajemen Usulan Buku: admin dapat melihat daftar usulan dari mahasiswa dan mengubah statusnya (approved/rejected).
+   - Sambungkan seluruh halaman publik (Beranda, Katalog, Detail Buku, Usulan Buku, Berita, Fasilitas) ke database MySQL asli (ganti data dummy/static).
+
+5. Automated Testing:
+   - Buat Feature Test untuk memastikan halaman publik dapat diakses (HTTP 200), form usulan buku berfungsi, login & proteksi role berjalan, serta CRUD admin berfungsi.
+   - Jalankan `php artisan migrate --seed` dan `php artisan test` sampai semua test lulus (PASS).

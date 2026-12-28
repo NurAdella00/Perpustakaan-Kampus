@@ -1,0 +1,8 @@
+# AGENTS.md — Panduan Proyek Perpustakaan Kampus
+
+- Stack wajib: Laravel 13, Blade, Tailwind CSS, Alpine.js, MySQL (pengembangan lokal), dan PostgreSQL + Supabase Storage (produksi).
+- Ikuti spesifikasi di `docs/PRD.md`.
+- Gunakan validasi server-side (Form Request atau `$request->validate()`), paginasi (`->paginate()`), dan slug unik pada `books`, `posts`, dan `facilities`.
+- Pisahkan hak akses dengan middleware/policy untuk role `admin` dan `editor` (tolak `editor` dengan HTTP 403 pada manajemen pengguna).
+- Pastikan desain responsif di ukuran 360px (mobile) dan 1366px (desktop).
+- Jangan pernah menulis API key atau password secara hardcoded; selalu gunakan `.env`.

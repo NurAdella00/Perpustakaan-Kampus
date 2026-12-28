@@ -1,0 +1,10 @@
+Buatkan tampilan frontend halaman publik untuk Portal Perpustakaan Kampus dengan membaca docs/PRD.md dan AGENTS.md sebagai acuan serta menyesuaikan desain yang telah dibuat di Google Stitch (via MCP Stitch jika tersedia).
+
+Halaman publik yang wajib dibuat (menggunakan Blade + Tailwind CSS, responsif untuk desktop dan mobile):
+1. Beranda (Home): Hero section dengan search bar katalog buku, statistik koleksi singkat, daftar buku terbaru/populer, berita/pengumuman terbaru, dan ringkasan fasilitas.
+2. Katalog Buku (/katalog): Daftar buku dengan fitur pencarian (judul/penulis) dan filter kategori, plus halaman detail buku (/katalog/{id}).
+3. Usulan Buku (/usulan-buku): Form bagi mahasiswa untuk mengusulkan buku baru (Nama, NIM, Judul Buku, Penulis, Penerbit, Alasan).
+4. Berita & Pengumuman (/berita): Daftar berita dan halaman detail berita (/berita/{slug}).
+5. Fasilitas (/fasilitas): Informasi ruangan, layanan, dan jam operasional perpustakaan.
+
+Gunakan data dummy (array/static sementara) di controller agar halaman publik bisa langsung tampil rapi di browser sebelum masuk ke tahap backend/database. Pastikan tampilan navbar dan footer konsisten serta responsif di layar desktop maupun mobile (ada hamburger menu di mobile).

@@ -1,0 +1,235 @@
+PRD — Portal Perpustakaan Kampus
+1. Deskripsi Proyek
+Portal Perpustakaan Kampus merupakan portal informasi dan layanan digital perpustakaan perguruan tinggi. Website ini dibangun untuk memudahkan mahasiswa, dosen, dan masyarakat dalam memperoleh informasi mengenai perpustakaan serta mengakses layanan katalog koleksi buku dan pengajuan usulan buku secara online.
+Website ini menyediakan informasi perpustakaan, berita, pengumuman, visi dan misi, program studi, fasilitas, katalog koleksi buku, serta formulir usulan pengadaan buku baru.
+Aplikasi dibangun menggunakan Laravel 13 sebagai framework utama, Blade sebagai template halaman, Tailwind CSS untuk tampilan antarmuka, dan Alpine.js untuk interaksi pada halaman website.
+Database pengembangan lokal menggunakan MySQL, sedangkan database produksi menggunakan PostgreSQL melalui Supabase. Penyimpanan gambar pada versi online menggunakan Supabase Storage.
+2. Tujuan Proyek
+Tujuan pembangunan Portal Perpustakaan Kampus adalah:
+1. Menyediakan pusat informasi perpustakaan kampus yang dapat diakses secara online.
+2. Memudahkan pengunjung mencari informasi dan koleksi buku yang tersedia.
+3. Menyediakan layanan pengajuan usulan buku bagi mahasiswa dan dosen.
+4. Memudahkan admin dan editor dalam mengelola informasi perpustakaan.
+5. Meningkatkan pelayanan perpustakaan melalui sistem informasi berbasis website.
+3. Target Pengguna
+Portal Perpustakaan Kampus memiliki beberapa target pengguna, yaitu:
+- Mahasiswa: Mengakses informasi perpustakaan, mencari koleksi buku, dan mengajukan usulan buku.
+- Dosen: Mengakses informasi perpustakaan, mencari koleksi buku, dan mengajukan usulan buku.
+- Masyarakat umum: Melihat informasi perpustakaan dan katalog koleksi buku.
+- Admin: Mengelola seluruh informasi dan data yang terdapat pada website.
+- Editor: Mengelola konten informasi yang telah diberikan hak akses oleh admin.
+4. Fitur Publik (Tanpa Login)
+Halaman publik dapat diakses oleh pengunjung tanpa harus melakukan login.
+4.1 Beranda
+Halaman utama website yang menampilkan informasi umum mengenai perpustakaan, meliputi:
+- Hero section sebagai tampilan utama website.
+- Sambutan Kepala Perpustakaan.
+- Informasi singkat mengenai perpustakaan.
+- Berita terbaru.
+- Pengumuman terbaru.
+- Visi dan misi perpustakaan.
+- Informasi program studi terkait.
+- Informasi fasilitas perpustakaan.
+- Footer yang berisi alamat, kontak, dan tautan informasi.
+4.2 Katalog Koleksi Buku (books)
+Halaman katalog yang menampilkan daftar koleksi buku perpustakaan.
+Fitur yang tersedia:
+- Menampilkan daftar buku yang tersedia.
+- Pencarian buku berdasarkan judul atau nama penulis.
+- Filter buku berdasarkan kategori.
+- Menampilkan informasi buku seperti judul, penulis, penerbit, tahun terbit, kategori, ISBN, stok, dan gambar sampul.
+- Halaman detail untuk melihat informasi lengkap buku.
+- Menggunakan slug unik pada alamat halaman detail buku.
+- Menggunakan paginasi untuk membagi daftar buku ke beberapa halaman.
+Pengunjung dapat melihat informasi koleksi buku tanpa harus login.
+4.3 Form Usulan Buku (book_requests)
+Halaman formulir yang digunakan mahasiswa dan dosen untuk mengusulkan pengadaan buku baru ke perpustakaan.
+Informasi yang diisi dalam formulir meliputi:
+- Nama pengusul.
+- Judul buku.
+- Nama penulis.
+- Nama penerbit.
+- Tahun terbit.
+- Alasan atau catatan usulan.
+Ketentuan form usulan buku:
+- Form dapat diakses tanpa login.
+- Setiap pengisian formulir akan disimpan ke database.
+- Sistem melakukan validasi terhadap data yang dimasukkan.
+- Usulan yang berhasil dikirim akan memiliki status awal pending.
+- Pengunjung mendapatkan informasi bahwa usulan berhasil dikirim.
+- Pengunjung tidak dapat mengubah status maupun mengelola data usulan.
+4.4 Berita dan Pengumuman
+Halaman yang menampilkan informasi terbaru mengenai kegiatan dan pengumuman perpustakaan.
+Fitur yang tersedia:
+- Menampilkan daftar berita.
+- Menampilkan daftar pengumuman.
+- Menampilkan detail berita dan pengumuman.
+- Menggunakan slug unik untuk halaman detail.
+- Menampilkan gambar dan tanggal publikasi.
+4.5 Informasi Fasilitas
+Halaman yang menampilkan fasilitas yang tersedia di perpustakaan.
+Informasi yang ditampilkan meliputi:
+- Nama fasilitas.
+- Deskripsi fasilitas.
+- Gambar fasilitas.
+4.6 Visi dan Misi
+Menampilkan informasi visi dan misi perpustakaan sebagai gambaran tujuan dan arah pengembangan layanan perpustakaan.
+4.7 Informasi Program Studi
+Menampilkan informasi program studi yang berkaitan dengan lingkungan perguruan tinggi.
+4.8 Footer
+Bagian bawah website yang berisi:
+- Nama perpustakaan.
+- Alamat perpustakaan.
+- Informasi kontak.
+- Tautan halaman website.
+- Informasi hak cipta.
+5. Fitur Admin dan Hak Akses (Role)
+Sistem memiliki dua jenis role pengguna, yaitu admin dan editor.
+5.1 Admin
+Admin memiliki hak akses penuh terhadap seluruh modul website.
+Hak akses admin meliputi:
+- Login dan logout.
+- Melihat dashboard admin.
+- Mengelola data pengguna.
+- Menambah, melihat, mengubah, dan menghapus berita.
+- Menambah, melihat, mengubah, dan menghapus pengumuman.
+- Mengelola fasilitas perpustakaan.
+- Mengelola katalog koleksi buku.
+- Melihat seluruh usulan buku.
+- Melihat detail usulan buku.
+- Mengubah status usulan buku menjadi pending, approved, atau rejected.
+- Menghapus data usulan buku.
+5.2 Editor
+Editor memiliki hak akses terbatas untuk membantu pengelolaan konten website.
+Hak akses editor meliputi:
+- Login dan logout.
+- Melihat dashboard admin.
+- Mengelola berita.
+- Mengelola pengumuman.
+- Mengelola fasilitas perpustakaan.
+- Mengelola katalog koleksi buku.
+Editor tidak memiliki hak akses untuk:
+- Mengelola data pengguna.
+- Mengelola status usulan buku.
+- Menghapus atau mengubah data pengguna.
+- Mengakses halaman manajemen pengguna.
+Apabila editor mencoba mengakses halaman manajemen pengguna, sistem harus memberikan respons HTTP 403 Forbidden.
+6. Struktur Data Utama
+Database dirancang menggunakan minimal empat tabel utama selain tabel users, sesuai ketentuan soal UAS.
+6.1 Tabel users
+Digunakan untuk menyimpan informasi akun pengguna yang dapat masuk ke halaman admin.
+Kolom utama:
+- id
+- name
+- email
+- password
+- role (admin/editor)
+- created_at
+- updated_at
+6.2 Tabel books
+Digunakan untuk menyimpan data koleksi buku perpustakaan.
+Kolom utama:
+- id
+- title
+- slug (unik)
+- author
+- publisher
+- year
+- category
+- isbn
+- stock
+- cover_image
+- description
+- created_at
+- updated_at
+6.3 Tabel book_requests
+Digunakan untuk menyimpan data pengajuan usulan buku dari mahasiswa dan dosen.
+Kolom utama:
+- id
+- requester_name
+- title
+- author
+- publisher
+- year
+- reason
+- status (pending/approved/rejected)
+- created_at
+- updated_at
+6.4 Tabel posts
+Digunakan untuk menyimpan data berita dan pengumuman perpustakaan dalam satu tabel.
+Kolom utama:
+- id
+- type (berita/pengumuman)
+- title
+- slug (unik)
+- content
+- thumbnail
+- published_at
+- created_at
+- updated_at
+6.5 Tabel facilities
+Digunakan untuk menyimpan informasi fasilitas yang tersedia di perpustakaan.
+Kolom utama:
+- id
+- name
+- slug (unik)
+- description
+- image
+- created_at
+- updated_at
+7. Ketentuan Teknis
+Aplikasi dikembangkan dengan ketentuan teknis sebagai berikut:
+1. Menggunakan Laravel 13 sebagai framework utama.
+2. Menggunakan Blade untuk membuat tampilan halaman.
+3. Menggunakan Tailwind CSS untuk styling dan desain responsif.
+4. Menggunakan Alpine.js untuk interaksi antarmuka.
+5. Menggunakan MySQL sebagai database pengembangan lokal.
+6. Menggunakan PostgreSQL melalui Supabase sebagai database produksi.
+7. Menggunakan Supabase Storage untuk penyimpanan gambar pada versi online.
+8. Menggunakan sistem autentikasi untuk akses admin dan editor.
+9. Menggunakan dua role pengguna, yaitu admin dan editor.
+10. Menerapkan validasi data di sisi server.
+11. Menerapkan pencarian, filter, dan paginasi sesuai kebutuhan fitur.
+12. Menggunakan slug unik pada konten publik yang memiliki halaman detail.
+13. Menggunakan Git dan GitHub untuk pengelolaan versi kode.
+14. Menggunakan Vercel untuk deployment aplikasi.
+8. Kriteria Selesai (Acceptance Criteria)
+Proyek dinyatakan selesai apabila memenuhi kriteria berikut:
+1. Halaman publik dapat diakses tanpa harus login.
+2. Halaman beranda menampilkan informasi perpustakaan dengan baik.
+3. Katalog koleksi buku dapat menampilkan daftar buku.
+4. Fitur pencarian dan filter kategori buku berjalan dengan baik.
+5. Halaman detail buku dapat dibuka menggunakan slug unik.
+6. Form usulan buku dapat digunakan untuk mengirim pengajuan buku baru.
+7. Data usulan buku berhasil tersimpan ke database dengan status awal pending.
+8. Admin dapat login dan logout menggunakan akun yang terdaftar.
+9. Editor dapat login dan mengelola konten sesuai hak aksesnya.
+10. Admin dapat mengelola seluruh modul, termasuk manajemen pengguna dan usulan buku.
+11. Editor mendapatkan respons HTTP 403 Forbidden ketika mencoba mengakses manajemen pengguna.
+12. Seluruh proses tambah, lihat, ubah, dan hapus data berjalan sesuai hak akses.
+13. Seluruh input memiliki validasi di sisi server.
+14. Paginasi berjalan pada halaman daftar konten.
+15. Slug pada konten publik bersifat unik.
+16. Minimal lima Feature Test berhasil dijalankan menggunakan perintah php artisan test.
+17. Pengujian mencakup autentikasi, pengelolaan konten, dan pembatasan hak akses pengguna.
+18. Tampilan website responsif dan rapi pada lebar layar 360 px (mobile) dan 1366 px (desktop).
+19. Database lokal berjalan menggunakan MySQL.
+20. Database online berjalan menggunakan PostgreSQL melalui Supabase.
+21. File gambar dapat disimpan melalui Supabase Storage pada versi online.
+22. Data API Supabase dalam keadaan nonaktif.
+23. Website berhasil di-deploy menggunakan Vercel dan dapat diakses secara online.
+24. Fitur publik dan admin dapat diuji pada versi online.
+9. Batasan Proyek
+Batasan dalam pengembangan Portal Perpustakaan Kampus adalah:
+1. Website berfokus pada penyampaian informasi perpustakaan dan layanan pengajuan usulan buku.
+2. Pengunjung tidak diwajibkan memiliki akun untuk melihat katalog dan mengirim usulan buku.
+3. Pengelolaan data hanya dapat dilakukan oleh pengguna yang memiliki hak akses admin atau editor sesuai ketentuan role.
+4. Sistem tidak menyediakan transaksi peminjaman dan pengembalian buku secara online.
+5. Sistem tidak menyediakan pembayaran atau denda perpustakaan.
+6. Pengelolaan usulan pengadaan buku dilakukan melalui halaman admin.
+7. Data dan informasi website dikelola melalui dashboard admin.
+10. Hasil Akhir yang Diharapkan
+Hasil akhir proyek berupa website Portal Perpustakaan Kampus yang dapat digunakan sebagai pusat informasi dan layanan digital perpustakaan.
+Website diharapkan memiliki tampilan yang responsif, navigasi yang mudah digunakan, katalog koleksi buku yang dapat dicari, serta formulir pengajuan usulan buku yang terhubung dengan database.
+Selain itu, tersedia halaman admin dengan sistem autentikasi dan pembagian hak akses admin serta editor untuk memudahkan pengelolaan informasi perpustakaan.
+Aplikasi dapat diakses secara online melalui deployment Vercel dengan database PostgreSQL Supabase dan penyimpanan gambar melalui Supabase Storage. ni bagus ga prdnya sesuai ga sama yang di modul

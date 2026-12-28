@@ -1,0 +1,27 @@
+# PRD — Portal Perpustakaan Kampus
+## 1. Deskripsi Proyek
+Portal informasi dan layanan digital Perpustakaan Kampus yang dibangun menggunakan Laravel 13, Blade, Tailwind CSS, Alpine.js, dan database PostgreSQL (Supabase).
+
+## 2. Fitur Publik (Tanpa Login)
+- **Beranda:** Hero section, sambutan Kepala Perpustakaan, berita terbaru, pengumuman, visi & misi, program studi terkait, fasilitas perpustakaan, dan footer.
+- **Katalog Koleksi Buku (`books`):** Daftar buku dengan pencarian judul/penulis, filter kategori, paginasi, dan halaman detail buku (menggunakan slug unik).
+- **Form Usulan Buku (`book_requests`):** Formulir publik bagi mahasiswa/dosen untuk mengusulkan pengadaan buku baru (judul, penulis, penerbit, tahun, alasan/catatan, nama pengusul).
+
+## 3. Fitur Admin & Hak Akses (Role)
+Terdapat 2 role pengguna:
+- **Admin:** Akses penuh ke seluruh modul (manajemen pengguna, berita, pengumuman, fasilitas, katalog buku, dan status usulan buku).
+- **Editor:** Hanya dapat mengelola konten (berita, pengumuman, fasilitas, dan katalog buku). **Ditolak (HTTP 403)** jika mengakses halaman manajemen pengguna.
+
+## 4. Struktur Data Utama (Minimal 4 tabel selain `users`)
+1. `users` — Data akun & kolom `role` (`admin` / `editor`).
+2. `books` — Katalog koleksi buku (`id`, `title`, `slug` unik, `author`, `publisher`, `year`, `category`, `isbn`, `stock`, `cover_image`, `description`).
+3. `book_requests` — Usulan pengadaan buku (`id`, `requester_name`, `title`, `author`, `publisher`, `year`, `reason`, `status`: pending/approved/rejected).
+4. `posts` — Berita & Pengumuman (`id`, `type`: berita/pengumuman, `title`, `slug` unik, `content`, `thumbnail`, `published_at`).
+5. `facilities` — Daftar fasilitas perpustakaan (`id`, `name`, `slug` unik, `description`, `image`).
+
+## 5. Kriteria Selesai (Acceptance Criteria)
+- Seluruh fitur publik dan CRUD admin berjalan lancar dengan validasi di server.
+- Paginasi dan slug unik aktif pada konten publik.
+- Minimal 5 Feature Test lulus (`php artisan test`), termasuk test yang membuktikan `editor` mendapat respon `403 Forbidden` pada manajemen pengguna.
+- Tampilan responsif dan rapi pada lebar layar **360 px** (mobile) dan **1366 px** (desktop).
+- Database berjalan di PostgreSQL Supabase, file gambar tersimpan di Supabase Storage, Data API nonaktif, dan aplikasi online di Vercel.
